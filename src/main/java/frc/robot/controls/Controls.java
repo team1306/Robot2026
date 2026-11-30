@@ -13,6 +13,7 @@ import frc.robot.subsystems.indexer.Indexer;
 import frc.robot.subsystems.intake.Intake;
 import frc.robot.subsystems.leds.Leds;
 import frc.robot.subsystems.shooter.Shooter;
+import frc.robot.subsystems.vision.Vision;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Set;
@@ -28,7 +29,7 @@ public class Controls {
   private final EnumMap<ControlStates, ControllerMapping> mappings =
       new EnumMap<>(ControlStates.class);
 
-  private ControlStates currentState = ControlStates.COMPETITION;
+  private ControlStates currentState = ControlStates.OUTREACH;
 
   private static final Set<Supplier<Trigger>> persistentTriggers = new HashSet<>();
 
@@ -41,7 +42,8 @@ public class Controls {
       Hood hood,
       FuelDetection fuelDetection,
       Leds leds,
-      Deploy deploy) {
+      Deploy deploy,
+      Vision vision) {
     DriverStation.silenceJoystickConnectionWarning(true);
     driverController = new CommandXboxController(0);
     operatorController = new CommandXboxController(1);
@@ -66,7 +68,20 @@ public class Controls {
     mappings.put(
         ControlStates.CLEANING,
         new CleaningControllerMapping(
-            driverController, operatorController, intake, indexer, shooter));
+            driverController, operatorController, intake, indexer, shooter, booster));
+    mappings.put(
+        ControlStates.OUTREACH,
+        new OutreachControllerMapping(
+            driverController,
+            operatorController,
+            drivetrain,
+            intake,
+            shooter,
+            deploy,
+            indexer,
+            booster,
+            hood,
+            vision));
 
     mappings.put(
         ControlStates.SHOOTER_TESTING,
@@ -77,6 +92,7 @@ public class Controls {
             intake,
             shooter,
             indexer,
+            deploy,
             booster,
             hood));
 
@@ -95,7 +111,7 @@ public class Controls {
         };
 
     LoggedNetworkTablesBuilder.createSelectorFromEnum(
-        "Controls/Controller Mode", ControlStates.class, ControlStates.COMPETITION, onChange);
+        "Controls/Controller Mode", ControlStates.class, ControlStates.OUTREACH, onChange);
   }
 
   public static void addPersistentTrigger(Supplier<Trigger> triggerSupplier) {

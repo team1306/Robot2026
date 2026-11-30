@@ -34,9 +34,7 @@ import frc.robot.subsystems.shooter.ShooterConstants;
 import frc.robot.subsystems.shooter.ShooterIO;
 import frc.robot.subsystems.shooter.ShooterIOReal;
 import frc.robot.subsystems.vision.Vision;
-import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
-import frc.robot.subsystems.vision.VisionIOPhotonVision;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -46,7 +44,7 @@ import frc.robot.subsystems.vision.VisionIOPhotonVision;
  */
 public class RobotContainer {
   // Subsystems
-  private final Drive drive;
+  public final Drive drive;
   private final Vision vision;
   private final Intake intake;
   private final Indexer indexer;
@@ -81,21 +79,13 @@ public class RobotContainer {
         vision =
             new Vision(
                 drive::addVisionMeasurement,
-                new VisionIOPhotonVision(
-                    VisionConstants.LEFT_BACK_CAMERA_NAME,
-                    VisionConstants.LEFT_BACK_CAMERA_POSITION),
-                new VisionIOPhotonVision(
-                    VisionConstants.LEFT_SIDE_CAMERA_NAME,
-                    VisionConstants.LEFT_SIDE_CAMERA_POSITION),
-                new VisionIOPhotonVision(
-                    VisionConstants.RIGHT_BACK_CAMERA_NAME,
-                    VisionConstants.RIGHT_BACK_CAMERA_POSITION),
-                new VisionIOPhotonVision(
-                    VisionConstants.RIGHT_SIDE_CAMERA_NAME,
-                    VisionConstants.RIGHT_SIDE_CAMERA_POSITION));
+                new VisionIO() {},
+                new VisionIO() {},
+                new VisionIO() {},
+                new VisionIO() {});
         fuelDetection = new FuelDetection(new FuelDetectionIO() {});
         leds = new Leds(new LedsReal());
-        deploy = new Deploy(new DeployIO() {});
+        deploy = new Deploy(new DeployIOReal());
         hood = new Hood(new HoodIOReal());
         break;
 
@@ -154,7 +144,8 @@ public class RobotContainer {
     }
 
     controls =
-        new Controls(drive, intake, shooter, indexer, booster, hood, fuelDetection, leds, deploy);
+        new Controls(
+            drive, intake, shooter, indexer, booster, hood, fuelDetection, leds, deploy, vision);
     autos = new Autos(drive, indexer, intake, shooter, booster, hood, leds, deploy);
   }
 
