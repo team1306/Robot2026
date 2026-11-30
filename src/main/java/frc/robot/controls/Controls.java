@@ -68,7 +68,7 @@ public class Controls {
     mappings.put(
         ControlStates.CLEANING,
         new CleaningControllerMapping(
-            driverController, operatorController, intake, indexer, shooter));
+            driverController, operatorController, intake, indexer, shooter, booster));
     mappings.put(
         ControlStates.OUTREACH,
         new OutreachControllerMapping(
@@ -82,6 +82,7 @@ public class Controls {
             booster,
             hood,
             vision));
+
     mappings.put(
         ControlStates.SHOOTER_TESTING,
         new ShooterTestingControllerMapping(
