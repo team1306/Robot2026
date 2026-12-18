@@ -1,6 +1,7 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 
 import com.pathplanner.lib.util.FlippingUtil;
@@ -9,6 +10,7 @@ import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.RobotBase;
 
 /**
@@ -46,6 +48,7 @@ public final class Constants {
     public static final Rotation2d PASSING_ANGLE_TOLERANCE = Rotation2d.fromDegrees(15);
     public static final AngularVelocity INITIAL_SPEED_TOLERANCE = RotationsPerSecond.of(0.1);
     public static final AngularVelocity NORMAL_SPEED_TOLERANCE = RotationsPerSecond.of(0.25);
+    public static final Distance MINIMUM_SHOT_DISTANCE = Meters.of(2.2);
   }
 
   public static class CurrentLimits {
